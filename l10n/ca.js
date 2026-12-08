@@ -6,6 +6,7 @@ OC.L10N.register(
     "This app adds a smart picker provider to quickly access text templates when using Text, Collectives, Talk, Mail\nor any place where the smart picker is integrated." : "Aquesta aplicació afegeix un proveïdor de selectors intel·ligents per tenir accés ràpidament a les plantilles de text quan s'usa Text, Col·lectius, Parla, Correu\no qualsevol lloc on el selector intel·ligent estigui integrat.",
     "Template {name} created" : "S'ha creat la plantilla {name} ",
     "Failed to create template {name}" : "Error al crear la plantilla  {name}",
+    "Add a new text template" : "Afegeix una plantilla de text nova",
     "Create" : "Crea",
     "Cancel" : "Cancelar",
     "Save" : "Desar",
@@ -13,7 +14,19 @@ OC.L10N.register(
     "Template name" : "Nom de la plantilla",
     "Template content" : "Contingut de la plantilla",
     "Delete" : "Suprimir",
+    "Text templates are snippets of text that users can quickly insert when they're using Text, Collectives, Talk, Mail or any place where the smart picker is available. Here you can create templates that will be available to all users on this instance." : "Les plantilles de text són fragments de text que els usuaris poden inserir ràpidament quan utilitzen Text, Col·lectius, Talk, Correu o qualsevol lloc on hi hagi disponible el selector intel·ligent. Aquí podeu crear plantilles que estaran disponibles per a tots els usuaris d'aquesta instància.",
+    "Text templates are snippets of text that you can quickly insert when you're using Text, Collectives, Talk, Mail or any place where the smart picker is available." : "Les plantilles de text són fragments de text que podeu inserir ràpidament quan utilitzeu Text, Col·lectius, Talk, Correu o qualsevol lloc on hi hagi disponible el selector intel·ligent.",
+    "Template {name} saved" : "S'ha desat la plantilla {name}",
+    "Failed to save template {name}" : "No s'ha pogut desar la plantilla {name}",
+    "Template {name} deleted" : "S'ha suprimit la plantilla {name}",
+    "Failed to delete template {name}" : "No s'ha pogut suprimir la plantilla {name}",
     "Add a template" : "Afegeix una plantilla",
-    "Admin-defined templates" : "Plantilles definides per l'administrador"
+    "Admin-defined templates" : "Plantilles definides per l'administrador",
+    "Admins can create and manage text templates for everyone." : "Els administradors poden crear i gestionar plantilles de text per a tothom.",
+    "Edit admin templates" : "Edita les plantilles de l'administrador",
+    "Search templates" : "Cerca plantilles",
+    "Failed to get templates" : "No s'han pogut obtenir les plantilles",
+    "No template found" : "No s'ha trobat cap plantilla",
+    "Add templates" : "Afegeix plantilles"
 },
 "nplurals=2; plural=(n != 1);");
