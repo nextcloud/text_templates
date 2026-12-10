@@ -12,10 +12,13 @@
 
 namespace OCA\TextTemplates\Controller;
 
+use OCA\TextTemplates\AuditLog\Operation;
 use OCA\TextTemplates\Db\Template;
 use OCA\TextTemplates\Db\TemplateMapper;
 use OCP\AppFramework\Http\DataResponse;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
+use OCP\Log\Audit\CriticalActionPerformedEvent;
 use PHPUnit\Framework\TestCase;
 
 class TemplateControllerTest extends TestCase {
@@ -24,12 +27,29 @@ class TemplateControllerTest extends TestCase {
 	private $request;
 	private $templateMapper;
 	private $userId = 'testuser';
+	private $eventDispatcher;
+	private array $events = [];
 
 	protected function setUp(): void {
 		parent::setUp();
 
 		$this->request = $this->createMock(IRequest::class);
 		$this->templateMapper = $this->createMock(TemplateMapper::class);
+		$this->eventDispatcher = $this->createMock(IEventDispatcher::class);
+		$this->eventDispatcher->method('dispatchTyped')->willReturnCallback(function (object $event): void {
+			$this->events[] = $event;
+		});
+	}
+
+	private function assertAuditEvent(Operation $operation, string $message, array $parameters): void {
+		$this->assertCount(1, $this->events);
+		$event = $this->events[0];
+		$this->assertInstanceOf(CriticalActionPerformedEvent::class, $event);
+		$this->assertSame($message, $event->getLogMessage());
+		$this->assertSame($parameters, $event->getParameters());
+		if (method_exists($event, 'getOperation')) {
+			$this->assertSame($operation->value, $event->getOperation());
+		}
 	}
 
 	private function initTemplate(int $id, string $name, string $content, ?string $userId): Template {
@@ -66,7 +86,8 @@ class TemplateControllerTest extends TestCase {
 			$this->appName,
 			$this->request,
 			$this->templateMapper,
-			$this->userId
+			$this->userId,
+			$this->eventDispatcher
 		);
 
 		$response = $controller->getUserTemplates(true);
@@ -92,7 +113,8 @@ class TemplateControllerTest extends TestCase {
 			$this->appName,
 			$this->request,
 			$this->templateMapper,
-			$this->userId
+			$this->userId,
+			$this->eventDispatcher
 		);
 
 		$response = $controller->addUserTemplate($name, $content);
@@ -120,7 +142,8 @@ class TemplateControllerTest extends TestCase {
 			$this->appName,
 			$this->request,
 			$this->templateMapper,
-			$this->userId
+			$this->userId,
+			$this->eventDispatcher
 		);
 
 		$response = $controller->editUserTemplate($id, $name, $content);
@@ -141,7 +164,8 @@ class TemplateControllerTest extends TestCase {
 			$this->appName,
 			$this->request,
 			$this->templateMapper,
-			$this->userId
+			$this->userId,
+			$this->eventDispatcher
 		);
 
 		$response = $controller->deleteUserTemplate($id);
@@ -166,7 +190,8 @@ class TemplateControllerTest extends TestCase {
 			$this->appName,
 			$this->request,
 			$this->templateMapper,
-			$this->userId
+			$this->userId,
+			$this->eventDispatcher
 		);
 
 		$response = $controller->getAdminTemplates();
@@ -193,12 +218,14 @@ class TemplateControllerTest extends TestCase {
 			$this->appName,
 			$this->request,
 			$this->templateMapper,
-			$this->userId
+			$this->userId,
+			$this->eventDispatcher
 		);
 
 		$response = $controller->addAdminTemplate($name, $content);
 		$this->assertInstanceOf(DataResponse::class, $response);
 		$this->assertEquals($template, $response->getData());
+		$this->assertAuditEvent(Operation::AdminTemplateCreated, 'Admin text template %s was created', ['templateId' => 1]);
 	}
 
 	public function testEditAdminTemplate(): void {
@@ -222,12 +249,14 @@ class TemplateControllerTest extends TestCase {
 			$this->appName,
 			$this->request,
 			$this->templateMapper,
-			$this->userId
+			$this->userId,
+			$this->eventDispatcher
 		);
 
 		$response = $controller->editAdminTemplate($id, $name, $content);
 		$this->assertInstanceOf(DataResponse::class, $response);
 		$this->assertEquals($template, $response->getData());
+		$this->assertAuditEvent(Operation::AdminTemplateUpdated, 'Admin text template %s was updated', ['templateId' => $id]);
 	}
 
 	public function testDeleteAdminTemplate(): void {
@@ -243,11 +272,28 @@ class TemplateControllerTest extends TestCase {
 			$this->appName,
 			$this->request,
 			$this->templateMapper,
-			$this->userId
+			$this->userId,
+			$this->eventDispatcher
 		);
 
 		$response = $controller->deleteAdminTemplate($id);
 		$this->assertInstanceOf(DataResponse::class, $response);
 		$this->assertEquals($template, $response->getData());
+		$this->assertAuditEvent(Operation::AdminTemplateDeleted, 'Admin text template %s was deleted', ['templateId' => $id]);
+	}
+
+	public function testDeleteMissingAdminTemplateIsNotLogged(): void {
+		$this->templateMapper->method('deleteTemplate')->willReturn(null);
+
+		$controller = new TemplateController(
+			$this->appName,
+			$this->request,
+			$this->templateMapper,
+			$this->userId,
+			$this->eventDispatcher
+		);
+
+		$controller->deleteAdminTemplate(42);
+		$this->assertSame([], $this->events);
 	}
 }
