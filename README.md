@@ -14,3 +14,13 @@ There is a "Text template" sub section in the "Basic settings" admin settings se
 
 Users can define their own text templates in the "Additional settings" personal settings
 section.
+
+## Audit log
+
+With the Auditing / Logging app (`admin_audit`) enabled, these actions are written to the audit log:
+
+| Operation | Logged when |
+| --- | --- |
+| `text_templates.admin_template.created` | An admin creates a text template for all users (the template id is logged, not its name or content) |
+| `text_templates.admin_template.updated` | An admin changes a text template for all users |
+| `text_templates.admin_template.deleted` | An admin deletes a text template for all users |
