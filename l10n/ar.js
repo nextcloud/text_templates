@@ -20,6 +20,7 @@ OC.L10N.register(
     "Failed to delete template {name}" : "فشل في حذف القالب {name} ",
     "Add a template" : "أضف قالباً",
     "Admin-defined templates" : "قوالب مُعرّفة من قبل المدير",
+    "Edit admin templates" : "تعديل قوالب المسؤول",
     "Search templates" : "إبحث عن قوالب",
     "Failed to get templates" : "فشل في الحصول على قوالب",
     "No template found" : "تعذّر العثور على أي قالبٍ",
