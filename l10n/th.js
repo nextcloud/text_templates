@@ -4,6 +4,7 @@ OC.L10N.register(
     "Create" : "สร้าง",
     "Cancel" : "ยกเลิก",
     "Save" : "บันทึก",
-    "Delete" : "ลบ"
+    "Delete" : "ลบ",
+    "Add a template" : "เพิ่มเทมเพลต"
 },
 "nplurals=1; plural=0;");
