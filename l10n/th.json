@@ -1,8 +1,30 @@
 { "translations": {
+    "Text templates" : "แม่แบบข้อความ",
+    "Quickly get text templates in Nextcloud" : "เรียกใช้แม่แบบข้อความใน Nextcloud ได้อย่างรวดเร็ว",
+    "This app adds a smart picker provider to quickly access text templates when using Text, Collectives, Talk, Mail\nor any place where the smart picker is integrated." : "แอปนี้เพิ่มผู้ให้บริการ Smart Picker สำหรับเข้าถึงแม่แบบข้อความได้อย่างรวดเร็วเมื่อใช้ Text, Collectives, Talk, Mail\nหรือที่ใดก็ตามที่ผสานรวม Smart Picker ไว้",
+    "Template {name} created" : "สร้างแม่แบบ {name} แล้ว",
+    "Failed to create template {name}" : "สร้างแม่แบบ {name} ไม่สำเร็จ",
+    "Add a new text template" : "เพิ่มแม่แบบข้อความใหม่",
     "Create" : "สร้าง",
     "Cancel" : "ยกเลิก",
     "Save" : "บันทึก",
+    "Undo changes" : "เลิกทำการเปลี่ยนแปลง",
+    "Template name" : "ชื่อแม่แบบ",
+    "Template content" : "เนื้อหาแม่แบบ",
     "Delete" : "ลบ",
-    "Add a template" : "เพิ่มเทมเพลต"
+    "Text templates are snippets of text that users can quickly insert when they're using Text, Collectives, Talk, Mail or any place where the smart picker is available. Here you can create templates that will be available to all users on this instance." : "แม่แบบข้อความคือข้อความสั้นที่ผู้ใช้แทรกได้อย่างรวดเร็วเมื่อใช้ Text, Collectives, Talk, Mail หรือที่ใดก็ตามที่มี Smart Picker คุณสามารถสร้างแม่แบบที่ผู้ใช้ทุกคนบนอินสแตนซ์นี้ใช้ได้ที่นี่",
+    "Text templates are snippets of text that you can quickly insert when you're using Text, Collectives, Talk, Mail or any place where the smart picker is available." : "แม่แบบข้อความคือข้อความสั้นที่คุณแทรกได้อย่างรวดเร็วเมื่อใช้ Text, Collectives, Talk, Mail หรือที่ใดก็ตามที่มี Smart Picker",
+    "Template {name} saved" : "บันทึกแม่แบบ {name} แล้ว",
+    "Failed to save template {name}" : "บันทึกแม่แบบ {name} ไม่สำเร็จ",
+    "Template {name} deleted" : "ลบแม่แบบ {name} แล้ว",
+    "Failed to delete template {name}" : "ลบแม่แบบ {name} ไม่สำเร็จ",
+    "Add a template" : "เพิ่มแม่แบบ",
+    "Admin-defined templates" : "แม่แบบที่ผู้ดูแลระบบกำหนด",
+    "Admins can create and manage text templates for everyone." : "ผู้ดูแลระบบสามารถสร้างและจัดการแม่แบบข้อความสำหรับทุกคนได้",
+    "Edit admin templates" : "แก้ไขแม่แบบของผู้ดูแลระบบ",
+    "Search templates" : "ค้นหาแม่แบบ",
+    "Failed to get templates" : "ดึงแม่แบบไม่สำเร็จ",
+    "No template found" : "ไม่พบแม่แบบ",
+    "Add templates" : "เพิ่มแม่แบบ"
 },"pluralForm" :"nplurals=1; plural=0;"
 }
