@@ -19,7 +19,7 @@
     "Template {name} deleted" : "Mallen {name} har tagits bort",
     "Failed to delete template {name}" : "Det gick inte att ta bort mallen {name}",
     "Add a template" : "Lägg till en mall",
-    "Admin-defined templates" : "Administratörsdefinierade mallar",
+    "Admin-defined templates" : "Mallar som administratörer definierar",
     "Admins can create and manage text templates for everyone." : "Administratörer kan skapa och hantera textmallar för alla.",
     "Edit admin templates" : "Redigera administratörsmallar",
     "Search templates" : "Sök mallar",
