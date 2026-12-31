@@ -23,7 +23,7 @@ OC.L10N.register(
     "Add a template" : "Lägg till en mall",
     "Admin-defined templates" : "Mallar som administratörer definierar",
     "Admins can create and manage text templates for everyone." : "Administratörer kan skapa och hantera textmallar för alla.",
-    "Edit admin templates" : "Redigera administratörsmallar",
+    "Edit admin templates" : "Redigera administratörernas mallar",
     "Search templates" : "Sök mallar",
     "Failed to get templates" : "Det gick inte att hämta mallar",
     "No template found" : "Ingen mall kunde hittas",
